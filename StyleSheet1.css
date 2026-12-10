@@ -1,0 +1,214 @@
+﻿
+/* GENERAL DESIGN */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: lightyellow;
+    color: #003330;
+    font-family: Arial, sans-serif;
+}
+
+/* BIG POSTER HEADING */
+header {
+    background: #fff0a6;
+    padding: 25px 10px;
+    text-align: center;
+    border-bottom: 4px solid #d8b000;
+}
+
+.bananaImgs {
+    width: 800px;
+    height: auto;
+}
+    header h1 {
+        font-family: Impact, "Arial Black", sans-serif;
+        font-size: 48px;
+        color: #222;
+        letter-spacing: 4px;
+        margin: 5px;
+    }
+
+    header p {
+        font-size: 18px;
+        font-style: italic;
+    }
+
+/* NAVIGATION BUTTONS */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #fff5c6;
+    padding: 18px;
+}
+
+    nav button {
+        font-family: Impact, sans-serif;
+        font-size: 17px;
+        background: lightyellow;
+        color: red;
+        border: 2px solid red;
+        border-radius: 6px;
+        padding: 12px 18px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        nav button:hover,
+        nav button.active {
+            background: red;
+            color: white;
+            transform: scale(1.05);
+        }
+
+/* MAIN CONTENT */
+main {
+    max-width: 950px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+/* SEPARATE PAGES */
+.page {
+    display: none;
+    background: #fffde9;
+    border: 2px solid #e4c64c;
+    border-radius: 12px;
+    padding: 25px;
+    min-height: 400px;
+}
+
+    .page.active {
+        display: block;
+        animation: showPage 0.4s ease;
+    }
+
+@keyframes showPage {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* HEADINGS */
+h2 {
+    font-family: Impact, sans-serif;
+    color: darkseagreen;
+    font-size: 29px;
+}
+
+h3 {
+    color: #4e2ec9;
+    font-size: 21px;
+}
+
+p, li {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.welcome {
+    font-style: italic;
+    font-size: 21px;
+}
+
+/* CHARACTER IMAGES */
+.gallery {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+    .gallery img {
+        width: 250px;
+        height: 250px;
+        object-fit: contain;
+        background: #fff5bd;
+        border: 3px solid #d8b000;
+        border-radius: 12px;
+    }
+
+.caption {
+    text-align: center;
+    font-weight: bold;
+}
+
+/* DESIGN INQUIRY FORM */
+form {
+    max-width: 550px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin-top: 7px;
+    border: 1px solid #c5a43a;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.submit-btn {
+    background: green;
+    color: white;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 6px;
+    margin-top: 20px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+    .submit-btn:hover {
+        background: darkred;
+    }
+
+#success {
+    color: green;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    background: #fff0a6;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 34px;
+    }
+
+    nav button {
+        font-size: 15px;
+        padding: 10px;
+    }
+
+    .page {
+        padding: 17px;
+    }
+
+    .gallery img {
+        width: 100%;
+        max-width: 280px;
+    }
+}
+

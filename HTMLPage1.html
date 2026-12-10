@@ -1,0 +1,780 @@
+﻿
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mr. Banana - Character Profile</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: lightyellow;
+            color: #333;
+            font-family: Arial, sans-serif;
+        }
+
+        /* HEADER */
+        header {
+            background: #fff0a6;
+            text-align: center;
+            padding: 30px 10px;
+            border-bottom: 4px solid #d8b000;
+        }
+
+            header h1 {
+                font-family: Impact, "Arial Black", sans-serif;
+                font-size: 55px;
+                letter-spacing: 4px;
+                margin: 5px;
+                color: #222;
+                text-shadow: 2px 2px white;
+            }
+
+            header p {
+                font-size: 20px;
+                font-style: italic;
+            }
+
+        /* MAIN MENU */
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 18px;
+            background: #fff5c6;
+        }
+
+            nav button, .sub-button {
+                background: lightyellow;
+                color: red;
+                border: 2px solid red;
+                border-radius: 7px;
+                padding: 12px 18px;
+                font-family: Impact, sans-serif;
+                font-size: 17px;
+                cursor: pointer;
+            }
+
+                nav button:hover,
+                nav button.active,
+                .sub-button.active {
+                    background: red;
+                    color: white;
+                }
+
+        /* MAIN PAGES */
+        main {
+            max-width: 1050px;
+            margin: 25px auto;
+            padding: 15px;
+        }
+
+        .page {
+            display: none;
+            background: #fffde9;
+            border: 2px solid #e4c64c;
+            border-radius: 12px;
+            padding: 25px;
+            min-height: 400px;
+        }
+
+            .page.active {
+                display: block;
+            }
+
+        h2 {
+            color: red;
+            font-family: Impact, sans-serif;
+            font-size: 32px;
+        }
+
+        h3 {
+            color: #9b6500;
+            font-size: 23px;
+        }
+
+        p, li {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .welcome {
+            font-size: 23px;
+            font-style: italic;
+        }
+
+        /* CHARACTER IMAGES */
+        .gallery {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+            .gallery img {
+                width: 300px;
+                height: 300px;
+                object-fit: contain;
+                background: #fff5bd;
+                border: 3px solid #d8b000;
+                border-radius: 12px;
+            }
+
+        .caption {
+            text-align: center;
+            font-weight: bold;
+        }
+
+        /* ACTION AND EMOTION CONTENT */
+        .character-content {
+            display: none;
+            background: #fff5bd;
+            border: 2px solid #d8b000;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+
+            .character-content.show {
+                display: block;
+            }
+
+        .sub-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .sub-button {
+            font-size: 15px;
+        }
+
+        /* FRIEND CHARACTER */
+        .friend {
+            background: #fff0a6;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        /* FORMS */
+        form {
+            max-width: 650px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 17px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 13px;
+            margin-top: 7px;
+            border: 1px solid #c5a43a;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        .submit-btn {
+            background: red;
+            color: white;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 7px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        #success {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #fff0a6;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        /* MOBILE */
+        @media(max-width: 600px) {
+            header h1 {
+                font-size: 36px;
+            }
+
+            .gallery img {
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .page {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>MR. BANANA</h1>
+        <p>Mr. Banana Character Profile</p>
+    </header>
+
+    <!-- MAIN MENU -->
+    <nav>
+        <button class="active"
+                onclick="showPage('home',this)">
+            HOME
+        </button>
+
+        <button onclick="showPage('character',this)">
+            CHARACTER
+        </button>
+
+        <button onclick="showPage('inquiry',this)">
+            DESIGN INQUIRY
+        </button>
+
+        <button onclick="showPage('about',this)">
+            ABOUT
+        </button>
+
+        <button onclick="showPage('contact',this)">
+            CONTACT
+        </button>
+    </nav>
+
+    <main>
+
+        <!-- HOME -->
+        <section id="home" class="page active">
+
+            <h2>HOME</h2>
+
+            <p class="welcome">
+                Welcome to Mr. Banana Character Page!
+            </p>
+
+            <p>
+                My world is creative as a website.
+                Welcome to my creative world of characters,
+                animation, emotions and African storytelling.
+            </p>
+
+            <h3>Creativity Without Limits!</h3>
+
+            <p>
+                Meet Mr. Banana and his friend Mr. Mango.
+                Explore their actions, emotions and stories.
+            </p>
+
+        </section>
+
+
+        <!-- CHARACTER -->
+        <section id="character" class="page">
+
+
+            <h3>MR. BANANA CHARACTER GALLERY</h3>
+
+
+
+            <h2>Image one: Mr. Banana Actions</h2>
+
+            <img src="image\banana.jpg"
+                 alt="Mr Banana forest environment"
+                 style="width:100%; max-width:650px;
+    border:3px solid #d8b000;
+    border-radius:12px;">
+
+            <p>
+
+
+
+            <p>
+                Mr. Banana can sit, stand, run, and jump.
+            </p>
+
+
+            <h2>Image two: Mr. Banana emotion</h2>
+
+            </div>
+            <img src="image\action.jpg"
+                 alt="Mr Banana forest environment"
+                 style="width:100%; max-width:650px;
+border:3px solid #d8b000;
+border-radius:12px;">
+
+            <p>
+
+
+
+
+            <p>
+                Mr. Banana shows different emotions through his face and body.
+            </p>
+
+
+            </div>
+
+
+            <hr>
+            <hr>
+
+            <h3>Which World Does Mr. Banana Exist In?</h3>
+
+            <div class="sub-menu">
+                <button class="sub-button"
+                        onclick="showCharacter('forest')">
+                    FOREST
+                </button>
+            </div>
+
+            <div id="forest" class="character-content">
+
+                <h3>MR. BANANA'S WORLD: FOREST</h3>
+
+                <img src="image\images.jpg"
+                     alt="Mr Banana forest environment"
+                     style="width:100%; max-width:650px;
+    border:3px solid #d8b000;
+    border-radius:12px;">
+
+                <p>
+                    Mr. Banana lives in a beautiful green forest.
+                    The forest has trees, plants, flowers and
+                    fresh natural surroundings.
+                </p>
+
+                <p>
+                    Mr. Banana enjoys exploring the forest
+                    with his friend Mr. Mango.
+                </p>
+
+            </div>
+
+
+
+            <!-- ACTIONS -->
+            <h3>Character Actions</h3>
+
+            <div class="sub-menu">
+                <button class="sub-button"
+                        onclick="showCharacter('jump')">
+                    JUMPING
+                </button>
+
+                <button class="sub-button"
+                        onclick="showCharacter('stand')">
+                    STANDING
+                </button>
+
+                <button class="sub-button"
+                        onclick="showCharacter('walk')">
+                    WALKING
+                </button>
+
+                <button class="sub-button"
+                        onclick="showCharacter('sit')">
+                    SITTING
+                </button>
+            </div>
+
+            <div id="jump" class="character-content">
+                <h3>Jumping</h3>
+                <p>Mr. Banana jumps with excitement!</p>
+            </div>
+
+            <div id="stand" class="character-content">
+                <h3>Standing</h3>
+                <p>Mr. Banana stands confidently.</p>
+            </div>
+
+            <div id="walk" class="character-content">
+                <h3>Walking</h3>
+                <p>Mr. Banana walks to meet his friend.</p>
+            </div>
+
+            <div id="sit" class="character-content">
+                <h3>Sitting</h3>
+                <p>Mr. Banana sits down to relax.</p>
+            </div>
+
+            <hr>
+
+            <!-- EMOTIONS -->
+            <h3>Character Emotions</h3>
+
+            <div class="sub-menu">
+                <button class="sub-button"
+                        onclick="showCharacter('happy')">
+                    HAPPY
+                </button>
+
+                <button class="sub-button"
+                        onclick="showCharacter('bored')">
+                    BORED
+                </button>
+
+                <button class="sub-button"
+                        onclick="showCharacter('laugh')">
+                    LAUGHING
+                </button>
+
+                <button class="sub-button"
+                        onclick="showCharacter('cry')">
+                    CRYING
+                </button>
+            </div>
+
+            <div id="happy" class="character-content">
+                <h3>Happy</h3>
+                <p>Mr. Banana feels happy and excited.</p>
+            </div>
+
+            <div id="bored" class="character-content">
+                <h3>Bored</h3>
+                <p>Mr. Banana feels bored and tired.</p>
+            </div>
+
+            <div id="laugh" class="character-content">
+                <h3>Laughing</h3>
+                <p>Mr. Banana laughs with his friends.</p>
+            </div>
+
+            <div id="cry" class="character-content">
+                <h3>Crying</h3>
+                <p>Mr. Banana feels sad and cries.</p>
+            </div>
+
+            <hr>
+
+            <div class="friend">
+                <h3>Mr. Banana and Mr. Mango</h3>
+                <p>
+                    Mr. Banana talks with his friend Mr. Mango.
+                    They communicate, share emotions and enjoy
+                    African storytelling together.
+                </p>
+                <p>
+                    Their conversations can also be shown
+                    through sign language and facial expressions.
+                </p>
+            </div>
+
+        </section>
+
+
+        <!-- DESIGN INQUIRY -->
+        <section id="inquiry" class="page">
+
+            <h2>DESIGN INQUIRY</h2>
+
+            <p class="welcome">
+                Do you want a design?
+                Fill in the questions below.
+            </p>
+
+            <form id="designForm">
+
+                <label>Name?</label>
+                <input type="text" id="visitor"
+                       placeholder="Enter your name" required>
+
+                <label>Phone?</label>
+                <input type="tel" id="phone"
+                       placeholder="Enter phone number" required>
+
+                <label>Email?</label>
+                <input type="email" id="email"
+                       placeholder="Enter email address" required>
+
+                <label>Location?</label>
+                <input type="text" id="location"
+                       placeholder="Enter your location" required>
+
+                <label>What service do you want?</label>
+
+                <select id="service" required
+                        onchange="serviceQuestions()">
+
+                    <option value="">Choose a service</option>
+                    <option value="Character Design">Character Design</option>
+                    <option value="2D Animation">2D Animation</option>
+                    <option value="3D Animation">3D Animation</option>
+                    <option value="Poster Design">Poster Design</option>
+                    <option value="African Storytelling">African Storytelling</option>
+                    <option value="Sign Language Animation">Sign Language Animation</option>
+
+                </select>
+
+                <!-- EXTRA QUESTIONS -->
+                <div id="extraQuestions"></div>
+
+                <button class="submit-btn" type="submit">
+                    SUBMIT
+                </button>
+
+            </form>
+
+            <p id="success"></p>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section id="about" class="page">
+
+            <h2>ABOUT MR. BANANA</h2>
+
+            <h3>Personal Information</h3>
+
+            <p><b>Name:</b> Mr. Banana</p>
+            <p><b>Age:</b> 22</p>
+            <p><b>Country:</b> South Sudan</p>
+            <p><b>Identity:</b> Deaf African boy</p>
+            <p><b>Location:</b> Nairobi, Kenya</p>
+
+            <p>
+                I enjoy playing basketball, running,
+                sleeping, storytelling and sign language.
+            </p>
+
+            <hr>
+
+            <h3>My Skills</h3>
+
+            <ol>
+                <li>Drawing and creative art.</li>
+                <li>Playing basketball.</li>
+                <li>Running and sports.</li>
+                <li>Professional sign language.</li>
+                <li>African art and storytelling.</li>
+            </ol>
+
+            <hr>
+
+            <h3>My Goals</h3>
+
+            <ol>
+                <li>Advocate for sign language worldwide.</li>
+                <li>Create expressive animations and characters.</li>
+                <li>Support Deaf children.</li>
+                <li>Promote Deaf culture and African stories.</li>
+                <li>Make animation accessible to people with disabilities.</li>
+            </ol>
+
+        </section>
+
+
+        <!-- CONTACT -->
+        <section id="contact" class="page">
+
+            <h2>CONTACT INFORMATION</h2>
+
+            <p><b>Name:</b> Mawuto</p>
+
+            <p><b>Phone Number:</b> 09201010988</p>
+
+            <p><b>Address:</b> Roysambu, Nairobi, Kenya</p>
+
+            <h3>Thank You!</h3>
+
+            <p>
+                Thank you for visiting Mr. Banana's
+                Character Profile website.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>© 2026 Mawut | Mr. Banana Character Profile</p>
+        <p>Animation • Creativity • Deaf Culture</p>
+    </footer>
+
+
+    <script>
+
+        // SHOW MAIN WEBSITE PAGES
+
+        function showPage(pageId, button) {
+
+            const pages = document.querySelectorAll(".page");
+            const buttons = document.querySelectorAll("nav button");
+
+            pages.forEach(function (page) {
+                page.classList.remove("active");
+            });
+
+            buttons.forEach(function (btn) {
+                btn.classList.remove("active");
+            });
+
+            document.getElementById(pageId).classList.add("active");
+
+            button.classList.add("active");
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+
+        // SHOW CHARACTER ACTIONS AND EMOTIONS
+
+        function showCharacter(contentId) {
+
+            const contents =
+                document.querySelectorAll(".character-content");
+
+            contents.forEach(function (item) {
+                item.classList.remove("show");
+            });
+
+            document.getElementById(contentId).classList.add("show");
+        }
+
+
+        // SERVICE QUESTIONS
+
+        function serviceQuestions() {
+
+            const service =
+                document.getElementById("service").value;
+
+            const extra =
+                document.getElementById("extraQuestions");
+
+            let questions = "";
+
+            if (service === "Character Design") {
+                questions = `
+            <h3>Character Design Questions</h3>
+
+            <label>1. What type of character?</label>
+            <input type="text" required>
+
+            <label>2. What colours do you prefer?</label>
+            <input type="text" required>
+
+            <label>3. What personality should the character have?</label>
+            <input type="text" required>`;
+            }
+
+            else if (service === "2D Animation") {
+                questions = `
+            <h3>2D Animation Questions</h3>
+
+            <label>1. What is your animation story?</label>
+            <textarea required></textarea>
+
+            <label>2. How long should the animation be?</label>
+            <input type="text" required>`;
+            }
+
+            else if (service === "3D Animation") {
+                questions = `
+            <h3>3D Animation Questions</h3>
+
+            <label>1. What 3D character do you need?</label>
+            <input type="text" required>
+
+            <label>2. What actions should the character perform?</label>
+            <input type="text" required>
+
+            <label>3. What environment do you want?</label>
+            <input type="text" required>`;
+            }
+
+            else if (service === "Poster Design") {
+                questions = `
+            <h3>Poster Design Questions</h3>
+
+            <label>1. What is your poster topic?</label>
+            <input type="text" required>
+
+            <label>2. What colours do you want?</label>
+            <input type="text" required>`;
+            }
+
+            else if (service === "African Storytelling") {
+                questions = `
+            <h3>African Storytelling Questions</h3>
+
+            <label>1. What is your story about?</label>
+            <textarea required></textarea>
+
+            <label>2. Which African culture or tradition?</label>
+            <input type="text" required>`;
+            }
+
+            else if (service === "Sign Language Animation") {
+                questions = `
+            <h3>Sign Language Animation Questions</h3>
+
+            <label>1. Which sign language do you need?</label>
+            <input type="text" required>
+
+            <label>2. What message should the animation communicate?</label>
+            <textarea required></textarea>
+
+            <label>3. Do you have a sign language video reference?</label>
+            <select required>
+                <option value="">Choose</option>
+                <option>Yes</option>
+                <option>No</option>
+            </select>`;
+            }
+
+            extra.innerHTML = questions;
+        }
+
+
+        // SUBMIT DESIGN INQUIRY
+
+        document.getElementById("designForm")
+            .addEventListener("submit", function (event) {
+
+                event.preventDefault();
+
+                const name =
+                    document.getElementById("visitor").value;
+
+                const service =
+                    document.getElementById("service").value;
+
+                document.getElementById("success").textContent =
+                    "SUCCESS! Thank you " + name +
+                    ". Your " + service +
+                    " inquiry has been received on this page.";
+
+                this.reset();
+
+                document.getElementById("extraQuestions").innerHTML = "";
+
+            });
+
+    </script>
+
+</body>
+</html>
